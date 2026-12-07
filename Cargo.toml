@@ -1,0 +1,52 @@
+[package]
+name = "grid"
+version = "0.1.0"
+edition = "2024"
+description = "Visualizador rápido de planilhas (CSV, TSV, Excel, ODS) para macOS"
+publish = false
+
+[dependencies]
+eframe = { version = "0.38", default-features = false, features = [
+    "accesskit",
+    "clipboard",
+    "default_fonts",
+    "system_fonts",
+    "wgpu",
+    "persistence",
+] }
+calamine = "0.39"
+encoding_rs = "0.8"
+memchr = "2"
+memmap2 = "0.9"
+regex = "1"
+rfd = "0.18"
+serde = { version = "1", features = ["derive"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+block2 = "0.6"
+objc2 = "0.6"
+objc2-app-kit = { version = "0.3", default-features = false, features = [
+    "std",
+    "NSApplication",
+    "NSResponder",
+] }
+objc2-foundation = { version = "0.3", default-features = false, features = [
+    "std",
+    "block2",
+    "NSArray",
+    "NSNotification",
+    "NSOperation",
+    "NSString",
+    "NSURL",
+] }
+
+[profile.release]
+lto = "thin"
+strip = true
+
+# A grade precisa ser fluida mesmo em build de desenvolvimento.
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 2
